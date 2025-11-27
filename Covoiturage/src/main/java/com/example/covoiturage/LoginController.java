@@ -11,6 +11,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+
 public class LoginController {
 
     @FXML
@@ -37,41 +39,20 @@ public class LoginController {
         System.out.println("Login controller initialized");
     }
 
-    private void switchToPage(String fxmlFile, String title) {
+    private void switchToPage(String fxmlFileName, String title) {
         try {
-            // Récupérer la scène actuelle
-            Stage stage = (Stage) emailField.getScene().getWindow();
+            // Get the FXML file as a resource URL
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/example/covoiturage/" + fxmlFileName));
+            Parent root = loader.load();
 
-            // Charger la nouvelle page FXML
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
-
-            // Créer une nouvelle scène
-            Scene scene = new Scene(root);
-
-            // Changer la scène
-            stage.setScene(scene);
+            // Get current stage
+            Stage stage = (Stage) emailField.getScene().getWindow(); // or any node from current scene
             stage.setTitle(title);
-            stage.centerOnScreen();
-
-        } catch (Exception e) {
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Erreur", "Impossible de charger la page: " + fxmlFile);
         }
-    }
-
-    @FXML
-    private void handleLogin() {
-        String email = emailField.getText();
-        String password = passwordField.getText();
-
-        if (email.isEmpty() || password.isEmpty()) {
-            showAlert("Erreur", "Veuillez remplir tous les champs.");
-            return;
-        }
-
-        // Logique de connexion générale
-        System.out.println("Connexion générale - Email: " + email);
-        // Ici vous ajouterez votre logique d'authentification
     }
 
     @FXML
@@ -103,6 +84,7 @@ public class LoginController {
         // Logique de connexion passager
         System.out.println("Connexion Passager - Email: " + email);
         // Ici vous ajouterez votre logique d'authentification passager
+        switchToPage("ProfilePassenger.fxml", "Tableau de bord Passenger");
     }
 
     @FXML
